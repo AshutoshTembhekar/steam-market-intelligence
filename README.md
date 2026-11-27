@@ -1,231 +1,202 @@
-# 🎮 Steam Market Intelligence
-### Commercial Traction Prediction & Statistical Analysis of 130K+ Steam Games
 
-> **Can a game developer identify market opportunities and improve the odds of commercial traction before launch?**
+# 🎮 Steam Market Intelligence: Commercial Traction Prediction & Non-Parametric Modeling
 
-This project explores Steam's highly competitive gaming market through statistical analysis, market concentration analysis, genre-level demand–supply comparisons, and pre-launch predictive modelling.
-
-Using a dataset of **130,100 Steam game listings**, this project investigates platform inequality, genre saturation, product attributes associated with commercial traction, and the potential predictive value of pre-release signals.
-
-The objective is to translate market data into evidence-based insights for indie developers, publishers, and stakeholders making product and investment decisions.
+> **Can pre-launch Steam store attributes help identify games with a higher likelihood of commercial traction?**
+>
+> An exploratory, statistical and predictive analytics project analyzing 130,100 Steam game listings to investigate market concentration, genre-level supply-demand imbalances, and pre-launch signals associated with commercial traction.
 
 ---
 
 ## 📌 Executive Summary
 
-Steam's gaming catalogue is highly competitive. A substantial portion of listings attracts little measurable review engagement, while a small number of titles capture a disproportionate share of platform attention.
+Steam's game catalog is highly competitive, with a large proportion of titles receiving limited player engagement. For independent developers, publishers, and market analysts, understanding the factors associated with commercial traction can help inform product positioning, market research and launch strategy.
 
-This project implements an analytical and predictive workflow to:
+This project analyzes **130,100 Steam game listings (~414 MB dataset)** using exploratory data analysis, non-parametric statistical testing and predictive modeling.
 
-- Quantify market concentration and inequality.
-- Explore demand–supply mismatches across genres.
-- Evaluate platform accessibility and commercial traction.
-- Identify associations between game attributes and engagement.
-- Predict commercial traction using pre-launch features.
-- Benchmark models using temporal out-of-time validation.
+The analysis focuses on three objectives:
 
-### Project at a Glance
+- **Market structure:** Quantify the concentration of player engagement across the Steam catalog.
+- **Genre opportunity analysis:** Compare catalog supply against review-based demand across genres.
+- **Predictive benchmarking:** Evaluate whether pre-launch store attributes can help identify games likely to reach a defined traction threshold.
 
-| Metric | Value |
+Commercial traction is defined as reaching **100 or more user reviews**.
+
+### Key Results
+
+| Metric | Result |
 |---|---:|
-| Total game listings analysed | 130,100 |
-| Dataset size | 414 MB |
-| Mature release cohort | 62,950 |
-| ML training set | 38,867 |
-| ML testing set | 24,083 |
-| Target | ≥100 user reviews |
-| Best model | Histogram Gradient Boosting |
-| Test ROC-AUC | 0.832 |
-| Test PR-AUC | 0.563 |
-| Precision @ Top 10% | 64.0% |
-| Lift @ Top 10% | 4.15× |
+| Games analyzed | 130,100 |
+| Mature release cohort (2014–2022) | 62,950 |
+| Review concentration (Gini coefficient) | 0.967 |
+| Reviews captured by top 1% of titles | 74.9% |
+| Indie catalog share | 70.3% |
+| Indie review-demand share | 46.3% |
+| HistGradientBoosting ROC-AUC | 0.832 |
+| HistGradientBoosting PR-AUC | 0.563 |
+| Precision at top 10% ranked predictions | 64.0% |
+| Lift at top 10% ranked predictions | 4.15x |
 
 ---
 
 ## 📊 Key Findings
 
-### 1. Extreme Market Concentration
+### 1. Steam exhibits extreme engagement concentration
 
-<details>
-<summary><strong>View market concentration findings</strong></summary>
+- The review-based Gini coefficient is **0.967**, indicating highly concentrated player engagement.
+- The top 1% of titles account for **74.9% of total reviews**.
+- The bottom 80% of titles receive comparatively little review engagement.
 
-- Review engagement exhibits a Gini coefficient of <strong>0.967</strong>.
-- The top 1% of titles capture <strong>74.9%</strong> of all platform reviews.
-- The bottom 80% of titles struggle to capture meaningful visibility.
+This highlights the highly unequal distribution of attention across the platform.
 
-The Steam market exhibits a pronounced winner-take-most distribution in review engagement.
+### 2. Indie and Casual categories face supply-demand imbalance
 
-</details>
-
-### 2. Genre Saturation and Demand–Supply Imbalance
-
-<details>
-<summary><strong>View genre findings</strong></summary>
-
-| Genre | Supply Share | Demand Share | Demand/Supply Ratio |
+| Segment | Catalog Supply Share | Review Demand Share | Demand/Supply Ratio |
 |---|---:|---:|---:|
-| Indie | 70.3% | 46.3% | 0.66× |
-| Casual | 43.1% | 18.4% | 0.43× |
+| Indie | 70.3% | 46.3% | 0.66x |
+| Casual | 43.1% | 18.4% | 0.43x |
 
-The Casual segment also exhibits a reported hit rate of <strong>15.2%</strong>.
+The Indie and Casual segments represent substantial portions of the catalog, but their shares of review activity are comparatively smaller.
 
-These findings highlight the competitive pressure within heavily represented genres and the importance of evaluating market demand relative to catalogue supply.
+Casual titles also exhibited a **15.2% commercial traction rate** under the project's defined threshold.
 
-</details>
-
-### 3. High-Leverage Genres
-
-<details>
-<summary><strong>View genre opportunity findings</strong></summary>
+### 3. Some genres show higher review demand relative to supply
 
 | Genre | Demand/Supply Ratio |
 |---|---:|
-| MMO | 5.79× |
-| Action | 1.63× |
-| RPG | 1.48× |
+| MMO | 5.79x |
+| Action | 1.63x |
+| RPG | 1.48x |
 
-These genres demonstrate comparatively higher organic review demand relative to their representation in the analysed catalogue.
+These ratios describe the distribution of review engagement relative to catalog representation. They should not be interpreted as guaranteed market opportunities or future profitability.
 
-</details>
+### 4. Multi-platform games show higher observed traction rates
 
-### 4. Multi-Platform Association
+| Release Category | Traction Rate |
+|---|---:|
+| Windows-only | 22.2% |
+| Multi-platform (2+ operating systems) | 37.5% |
 
-<details>
-<summary><strong>View platform reach findings</strong></summary>
+- Observed odds ratio: **2.10**
 
-- Windows-only releases: <strong>22.2% traction rate</strong>
-- Releases supporting multiple operating systems: <strong>37.5% traction rate</strong>
-- Reported Odds Ratio: <strong>2.10</strong>
+Games supporting multiple operating systems exhibited higher observed traction rates than Windows-only titles in this analysis.
 
-The association between multi-platform availability and commercial traction was statistically significant in the analysed sample.
+This is an observational association and does not establish that additional platform support independently causes higher traction.
 
-</details>
+### 5. Pre-launch attributes provide predictive signal
 
-### 5. Pre-Launch Predictive Performance
+The HistGradientBoosting model achieved:
 
-<details>
-<summary><strong>View model benchmark findings</strong></summary>
+- **ROC-AUC:** 0.832
+- **PR-AUC:** 0.563
+- **Precision at top 10%:** 64.0%
+- **Lift at top 10%:** 4.15x
 
-The Histogram Gradient Boosting model achieved:
-
-- <strong>ROC-AUC:</strong> 0.832
-- <strong>PR-AUC:</strong> 0.563
-- <strong>Precision at Top 10%:</strong> 64.0%
-- <strong>Lift at Top 10%:</strong> 4.15×
-
-The model was evaluated using a temporal holdout, with training on releases from 2014–2020 and testing on releases from 2021–2022.
-
-</details>
+The model ranked games using pre-launch listing attributes, evaluated against a later release cohort.
 
 ---
 
-## 🏗️ Analytical Workflow
+## 🛠️ Data Architecture & Analytical Workflow
 
 ```mermaid
 flowchart TD
-    A[Raw Steam Catalogue] --> B[Data Quality & Schema Repair]
-    B --> C[Feature Engineering]
+    A["Raw Steam Catalog<br/>130,100 Listings"] --> B["Data Audit & Schema Repair<br/>40-Column Realignment"]
+    B --> C["Cleaning & Feature Engineering<br/>Platform, Pricing & Engagement Features"]
 
-    C --> D[Exploratory & Statistical Analysis]
-    C --> E[Temporal ML Benchmark]
+    C --> D["Exploratory & Statistical Analysis<br/>Gini, Non-Parametric Tests,<br/>Genre Opportunity Analysis"]
 
-    D --> F[Market Concentration]
-    D --> G[Genre Demand–Supply Analysis]
-    D --> H[Hypothesis Testing]
+    C --> E["Temporal Model Evaluation<br/>Train: 2014–2020<br/>Test: 2021–2022"]
 
-    E --> I[Logistic Regression]
-    E --> J[Histogram Gradient Boosting]
+    E --> F["Model Benchmarking<br/>Logistic Regression<br/>Histogram Gradient Boosting"]
 
-    I --> K[Model Evaluation]
-    J --> K
-
-    K --> L[Permutation Feature Importance]
-    F --> M[Strategic Interpretation]
-    G --> M
-    H --> M
-    L --> M
+    F --> G["Model Evaluation & Interpretation<br/>ROC-AUC, PR-AUC,<br/>Precision@10%, Permutation Importance"]
 ```
 
----
+### Workflow
 
-## 🧹 Data Quality & Structural Fixes
-
-Before analysis, the dataset required structural and analytical validation.
-
-### CSV Schema Realignment
-
-An unindexed schema shift in the raw CSV caused field corruption beyond the `Price` column due to an unquoted `DiscountDLC` count.
-
-The dataset was realigned to restore the intended 40-column schema.
-
-### Catalog Inactivity Screening
-
-Non-commercial records, demos and internal playtests were screened.
-
-The analysis identified:
-
-- 19.56% of records with `0 - 0` estimated owners.
-- 100% missing Movies media data within the identified inactivity group.
-
-### Mature Cohort Selection
-
-A mature release cohort covering 2014–2022 was selected:
-
-- **N = 62,950**
-
-The cohort selection was designed to allow sufficient post-launch review maturation for comparative analysis.
+1. Audited raw catalog structure and data quality.
+2. Repaired structural inconsistencies in the CSV schema.
+3. Cleaned and screened catalog records.
+4. Engineered analytical features.
+5. Conducted exploratory and statistical analyses.
+6. Evaluated genre-level supply and review-demand distributions.
+7. Built a temporally separated predictive modeling pipeline.
+8. Benchmarked classification models.
+9. Evaluated model ranking performance and permutation feature importance.
 
 ---
 
-## 📈 Exploratory & Statistical Analysis
+## 🧹 Data Quality & Preparation
 
-### 1. Market Concentration — Lorenz Curve
+### Structural Data Repair
 
-Steam review engagement exhibits substantial skewness and kurtosis:
+The original dataset contained a CSV schema inconsistency involving the `DiscountDLC` field, resulting in column misalignment beyond the `Price` column in affected records.
 
-| Statistic | Value |
+A defensive schema-repair process was implemented to realign affected records against the expected 40-column structure.
+
+### Catalog Screening
+
+The analysis screened catalog records to reduce the influence of non-commercial entries, demos and internal playtest records where identifiable.
+
+The dataset also contained records with incomplete or unavailable metadata.
+
+### Cohort Selection
+
+A release cohort covering **2014–2022 (N = 62,950)** was used for the mature-cohort analysis.
+
+This time window was selected to focus on releases with a more comparable opportunity to accumulate reviews, while recognizing that release age alone does not eliminate survival, selection or exposure-related biases.
+
+---
+
+## 📈 Exploratory Data Analysis & Statistical Analysis
+
+### 1. Review Concentration & Market Inequality
+
+Player review activity is highly skewed, with a small proportion of games receiving a disproportionately large share of reviews.
+
+The analysis evaluated market concentration using the Lorenz curve and Gini coefficient.
+
+| Metric | Value |
 |---|---:|
-| Skewness | +175.21 |
-| Kurtosis | 44,177.10 |
+| Review distribution skewness | 175.21 |
+| Review distribution kurtosis | 44,177.10 |
 | Gini coefficient | 0.967 |
+| Reviews captured by top 1% | 74.9% |
 
-Given the extreme distribution of review engagement, the analysis uses the Lorenz Curve and Gini coefficient to quantify inequality.
+The concentration analysis illustrates how unevenly review engagement is distributed across the catalog.
 
-The Gini coefficient is calculated as:
+![Steam Market EDA Dashboard](steam_eda_dashboard.png)
 
-\[
-G = 1 - 2\int_0^1 L(p)\,dp
-\]
+### 2. Paid vs Free-to-Play Engagement
 
-Where \(L(p)\) represents the Lorenz curve.
+**Statistical test:** Two-sided Mann-Whitney U test.
 
-The resulting coefficient of **0.967** indicates highly concentrated review engagement.
+The comparison examined review-volume distributions between paid and free-to-play games.
 
-### 2. Hypothesis Testing
-
-#### Paid vs. Free-to-Play Games
-
-| Measure | Result |
+| Analysis | Result |
 |---|---|
-| Statistical test | Two-sided Mann–Whitney U |
-| U statistic | 1.34 × 10⁻¹⁵⁴ |
-| Probability of superiority for Free games | 0.421 |
+| Statistical test | Mann-Whitney U |
+| Test statistic reported | 1.34 × 10⁻¹⁵⁴ |
+| Probability of superiority (free games) | 0.421 |
 
-The analysis indicates differences in review-volume distributions between paid and free-to-play titles.
+The reported probability of superiority indicates that a randomly selected free game has a 0.421 probability of exceeding a randomly selected paid game in the comparison used, subject to the direction and implementation of the statistic.
 
-Paid titles maintain higher median sustained engagement than uncurated free titles in the analysed comparison.
+The analysis also found higher median sustained review engagement among paid titles compared with uncurated free titles.
 
-#### Platform Reach Impact
+These results reflect observed differences in review engagement distributions, not differences in profitability or causal pricing effects.
 
-| Measure | Result |
-|---|---|
-| Comparison | Multi-platform vs. Windows-only |
-| Odds Ratio | 2.10 |
-| Reported significance | 8.20 × 10⁻³⁰⁸ |
+### 3. Multi-Platform Reach & Commercial Traction
 
-Multi-platform releases exhibited higher odds of achieving the 100-review traction threshold within the analysed sample.
+The analysis compared games supporting multiple operating systems against Windows-only releases.
 
-These results describe statistical associations and do not establish that platform availability alone causes commercial traction.
+| Metric | Result |
+|---|---:|
+| Windows-only traction rate | 22.2% |
+| Multi-platform traction rate | 37.5% |
+| Observed odds ratio | 2.10 |
+
+The association was statistically significant in the original analysis.
+
+The odds ratio represents an observed association between platform availability and traction classification. It does not isolate the effect of platform availability from other potential confounding factors.
 
 ---
 
@@ -233,110 +204,82 @@ These results describe statistical associations and do not establish that platfo
 
 ### Problem Definition
 
-Predict whether a game listing will achieve commercial traction.
+Predict whether a Steam game listing will reach **100 or more user reviews**, using available pre-launch listing attributes.
 
-<blockquote>
+This is framed as a binary classification and ranking problem.
 
-<strong>Commercial Traction = At least 100 total user reviews</strong>
+### Temporal Holdout Strategy
 
-</blockquote>
+A temporal holdout was used to evaluate performance on later releases.
 
-The model uses strictly pre-launch attributes intended to be available before Day 1, avoiding post-launch engagement variables in the prediction feature set.
-
-### Temporal Holdout Design
-
-To evaluate performance on a later release period:
-
-| Dataset | Release Period | Games | Hit Rate |
+| Dataset | Release Period | Sample Size | Traction Rate |
 |---|---|---:|---:|
 | Training | 2014–2020 | 38,867 | 32.4% |
 | Testing | 2021–2022 | 24,083 | 15.4% |
 
-The temporal split provides a more realistic evaluation setting than a random split when the objective is to predict outcomes for future releases.
+This approach evaluates the models on a later release period rather than relying solely on a random split.
 
-### Model Benchmark
+### Models Benchmarked
 
-| Model | ROC-AUC | PR-AUC | Precision @ Top 10% | Lift @ Top 10% |
-|---|---:|---:|---:|---:|
-| Logistic Regression (L2) | 0.780 | 0.397 | 49.7% | 3.22× |
-| Histogram Gradient Boosting | 0.832 | 0.563 | 64.0% | 4.15× |
-
-<details>
-<summary><strong>Understanding the evaluation metrics</strong></summary>
-
-- **ROC-AUC:** Measures the model's ability to rank positive and negative cases across classification thresholds.
-- **PR-AUC:** Evaluates precision–recall performance, particularly useful when the positive class is relatively uncommon.
-- **Precision @ Top 10%:** Measures the proportion of predicted high-priority titles that achieve the traction threshold.
-- **Lift @ Top 10%:** Compares the selected group's hit rate with the overall test-set hit rate.
-
-</details>
+- Logistic Regression with L2 regularization
+- Histogram Gradient Boosting Classifier
 
 ### Model Performance
 
-The Histogram Gradient Boosting model outperformed Logistic Regression across the reported evaluation metrics.
+| Model | ROC-AUC | PR-AUC | Precision @ Top 10% | Lift @ Top 10% |
+|---|---:|---:|---:|---:|
+| Logistic Regression (L2) | 0.780 | 0.397 | 49.7% | 3.22x |
+| HistGradientBoosting | **0.832** | **0.563** | **64.0%** | **4.15x** |
 
-Its Top 10% selection achieved:
+The testing cohort had a traction prevalence of 15.4%, which serves as the precision-ranking baseline.
 
-- 64.0% precision.
-- 4.15× lift over the test-set baseline.
-
-This suggests that the model can help prioritise a subset of game listings for further market evaluation.
-
-It is a prioritisation tool, not a guarantee of commercial success.
-
----
-
-## 🔍 Feature Importance
+### Model Interpretation
 
 Permutation feature importance was calculated on the test set.
 
-| Rank | Feature | Importance (Mean) | Interpretation |
-|---|---|---:|---|
-| 1 | `n_languages` | +0.0830 ± 0.0028 | Localization depth |
-| 2 | `n_achievements` | +0.0284 ± 0.0020 | Progression and completion features |
-| 3 | `has_steam_cloud` | +0.0230 ± 0.0003 | Cloud functionality |
-| 4 | `desc_len` | +0.0134 ± 0.0006 | Store-page description length |
-| 5 | `n_screenshots` | +0.0123 ± 0.0008 | Store-page visual assets |
+| Feature | Importance (Mean) | Std. |
+|---|---:|---:|
+| `n_languages` | 0.0830 | 0.0028 |
+| `n_achievements` | 0.0284 | 0.0020 |
+| `has_steam_cloud` | 0.0230 | 0.0003 |
+| `desc_len` | 0.0134 | 0.0006 |
+| `n_screenshots` | 0.0123 | 0.0008 |
 
-### Interpretation
+The importance scores reflect the decrease in model performance associated with permuting each feature under the evaluation procedure.
 
-Localization depth emerged as the strongest predictive feature in the benchmark.
+They indicate predictive relevance within this dataset and model, not causality or direct measures of feature-level commercial impact.
 
-Other features included achievements, Steam Cloud availability, description length and screenshot count.
-
-Permutation importance reflects the contribution of a feature to the model's predictive performance under the evaluation procedure. It does not establish causal effects or prove that changing a feature will independently improve traction.
+![Steam Model Benchmark](steam_model_benchmark.png)
 
 ---
 
-## 💡 Strategic Takeaways
+## 💡 Business Interpretation
 
-### 1. Evaluate Genre Saturation Before Entering a Market
+The analysis suggests several directions worth investigating further for game developers and publishers.
 
-The Indie and Casual categories represent substantial catalogue supply relative to their share of review demand.
+### 1. Evaluate genre positioning against catalog competition
 
-Developers should evaluate the competitive landscape, audience positioning and differentiation before committing to a genre solely because it is familiar or easy to develop.
+Indie and Casual titles represent large proportions of Steam listings but smaller proportions of review activity.
 
-### 2. Prioritise Localization as a Market-Reach Hypothesis
+Developers may benefit from examining genre-specific competition, positioning and audience differentiation before committing resources to a concept.
 
-Localization depth emerged as the most important predictive feature in the reported benchmark.
+### 2. Investigate localization strategy
 
-Supporting multiple languages may expand potential audience reach, but the relationship observed in the model does not establish the causal impact of localization investment.
+Language count was the most influential feature in the permutation importance analysis.
 
-Localization should be evaluated alongside target-market selection, content suitability, cost and audience demand.
+Localization coverage may be worth evaluating as part of market expansion and store-page planning. However, this analysis does not establish that localization alone causes higher traction.
 
-### 3. Consider Platform Accessibility Early
+### 3. Evaluate platform support as part of launch planning
 
-The analysed multi-platform cohort exhibited higher odds of reaching the 100-review threshold.
+Multi-platform titles displayed higher observed traction rates than Windows-only titles.
 
-Platform compatibility and accessibility should be evaluated early in development where feasible, while considering the costs, technical constraints and target audience.
+Platform support may be a useful factor to investigate alongside genre, production scope, audience and development cost, rather than treating the observed odds ratio as an expected causal return.
 
-### 4. Use Predictive Models for Prioritisation
+### 4. Treat store-page attributes as predictive signals
 
-The model achieved 4.15× lift at the Top 10% cutoff.
+Features such as language count, achievements, Steam Cloud support, description length and screenshot count contributed to predictive performance.
 
-This may help developers, publishers or market researchers prioritise titles for further investigation rather than treating all listings as equally likely to achieve traction.
-
-The model is not a substitute for product validation, market research or commercial decision-making.
+These features can help identify patterns associated with traction in historical data, but they should not be treated as independent levers guaranteeing commercial success.
 
 ---
 
@@ -344,49 +287,46 @@ The model is not a substitute for product validation, market research or commerc
 
 | File | Description |
 |---|---|
-| `steam_eda.py` | Data auditing, schema repair, non-parametric tests, Lorenz curve and exploratory analysis |
-| `steam_ml_benchmark.py` | Feature engineering, temporal split, model benchmark and permutation importance |
-| `steam_eda_dashboard.png` | EDA visualisation, Lorenz curve and genre opportunity matrix |
-| `steam_model_benchmark.png` | Model evaluation, ROC/PR analysis and feature importance |
-| `README.md` | Project overview, methodology, findings and reproducibility instructions |
+| `steam_eda.py` | Data auditing, schema repair, exploratory analysis, statistical tests and visualization generation |
+| `steam_ml_benchmark.py` | Feature engineering, temporal evaluation and model benchmarking |
+| `steam_eda_dashboard.png` | EDA, market concentration and genre analysis visualizations |
+| `steam_model_benchmark.png` | Model evaluation and feature importance visualizations |
+| `README.md` | Project documentation and analytical findings |
 
 ---
 
-## 📊 Visual Results
+## ⚡ Reproducibility & Quickstart
 
-### Exploratory Data Analysis
+### Requirements
 
-![Steam EDA Dashboard](steam_eda_dashboard.png)
+- Python 3.10+
+- pandas
+- numpy
+- scipy
+- scikit-learn
+- matplotlib
+- seaborn
 
-### Machine Learning Benchmark
-
-![Steam Model Benchmark](steam_model_benchmark.png)
-
----
-
-## ⚡ Quickstart
-
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/AshutoshTembhekar/steam-market-intelligence.git
-
 cd steam-market-intelligence
 ```
 
-### 2. Install Dependencies
+### 2. Install dependencies
 
 ```bash
 pip install pandas numpy scipy matplotlib seaborn scikit-learn
 ```
 
-### 3. Run Exploratory Data Analysis
+### 3. Run exploratory data analysis
 
 ```bash
 python steam_eda.py
 ```
 
-### 4. Run the Machine Learning Benchmark
+### 4. Run model benchmarking
 
 ```bash
 python steam_ml_benchmark.py
@@ -394,28 +334,25 @@ python steam_ml_benchmark.py
 
 ---
 
-## 📦 Dependencies
+## ⚠️ Limitations
 
-- Python 3.10+
-- pandas
-- NumPy
-- SciPy
-- scikit-learn
-- Matplotlib
-- Seaborn
+- **Review count as a proxy:** User reviews approximate engagement but are not actual sales, revenue, profit or player counts.
+- **Observational analysis:** Associations between listing attributes and traction do not establish causal effects.
+- **Data coverage:** Missing, incomplete or inconsistent catalog attributes may affect findings.
+- **Temporal differences:** Market conditions, platform dynamics and competition can change across release periods.
+- **Survival and selection effects:** Cohort filtering cannot fully eliminate bias related to game availability, listing survival or release age.
+- **Prediction vs decision-making:** Model rankings are analytical signals, not guarantees of commercial success.
+- **Historical feature availability:** The pre-launch framing depends on features being available at prediction time. Their real-world availability and timing should be independently verified before deployment.
 
 ---
 
-## ⚠️ Limitations
+## 🧰 Tech Stack
 
-- Review counts represent engagement, not verified sales.
-- Review-based traction is an imperfect proxy for commercial performance.
-- Steam catalogue data may contain incomplete, inconsistent or inactive listings.
-- Genre demand–supply ratios are based on the analytical definitions and dataset selection used in this project.
-- Observational comparisons do not establish causal relationships.
-- Predictive model performance may change across release periods, genres and market conditions.
-- Pre-launch feature importance does not establish that modifying a feature will independently increase traction.
-- The model should be used for prioritisation and hypothesis generation rather than deterministic commercial forecasting.
+- **Python** — Analytical workflow and model development
+- **Pandas & NumPy** — Data manipulation and feature engineering
+- **SciPy** — Statistical testing
+- **Scikit-learn** — Classification, model evaluation and permutation importance
+- **Matplotlib & Seaborn** — Visualization
 
 ---
 
@@ -423,10 +360,10 @@ python steam_ml_benchmark.py
 
 **Ashutosh Dhananjay Tembhekar**
 
-Data Analytics Specialist
+Data Analytics | Statistical Analysis | Predictive Modeling
 
-[GitHub Profile](https://github.com/AshutoshTembhekar) · [LinkedIn](https://www.linkedin.com/in/ashutoshtembhekar/)
+[LinkedIn](https://www.linkedin.com/in/ashutoshtembhekar/)
 
 ---
 
-<sub>This project is an independent analytical study of the Steam gaming market. Findings represent analysis of the dataset and are not affiliated with or endorsed by Valve or Steam.</sub>
+*This project is an analytical study of Steam's commercial engagement patterns and predictive signals. Findings are descriptive and predictive in nature and should not be interpreted as causal business guarantees.*
