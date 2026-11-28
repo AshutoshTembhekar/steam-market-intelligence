@@ -1,0 +1,8 @@
+services:
+  analytics:
+    build: .
+    container_name: steam-market-analytics
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1
