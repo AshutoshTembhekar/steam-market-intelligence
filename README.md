@@ -1,45 +1,65 @@
-# 🎮 Steam Market Intelligence: Commercial Traction Prediction & Non-Parametric Modeling
+# 🎮 Steam Market Intelligence
 
-![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat&logo=python&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.4+-F7931E?style=flat&logo=scikit-learn&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-2.2+-150458?style=flat&logo=pandas&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Completed-success?style=flat)
+**Predicting commercial traction for 130K+ Steam games, from statistical EDA to a gradient-boosted benchmark**
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
+[![scikit-learn](https://img.shields.io/badge/Scikit--Learn-1.4%2B-F7931E?style=flat&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![pandas](https://img.shields.io/badge/Pandas-2.2%2B-150458?style=flat&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![CI](https://github.com/AshutoshTembhekar/steam-market-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/AshutoshTembhekar/steam-market-intelligence/actions)
 
-## 📌 Executive Summary
+<!-- TODO: confirm the dashboard filename in /docs and that GitHub Pages is enabled (Settings > Pages > main /docs). If the file is not index.html, change the link to .../steam-market-intelligence/<filename>.html -->
+[🌐 **Live Interactive Dashboard**](https://ashutoshtembhekar.github.io/steam-market-intelligence/)
 
-With over *130,000 titles* listed on Steam, platform discovery is saturated. Nearly *34% of all games have zero reviews*, and over *81% fail to reach commercial traction* (defined as ≥ 100 user reviews). For indie developers, publishers, and investment funds, allocating development capital without empirical demand validation represents extreme downside risk.
+[![Steam EDA dashboard: Lorenz curve and genre opportunity matrix](steam_eda_dashboard.png)](https://ashutoshtembhekar.github.io/steam-market-intelligence/)
 
-This project implements an end-to-end quantitative analytics and predictive machine learning pipeline on a *414 MB dataset (130,100 listings)* to:
-1. *Uncover platform inequality and consumer behavior* using non-parametric statistics (Mann-Whitney U, Gini concentration, Chi-Square odds ratios).
-2. *Identify market demand vs. supply mismatches* across primary genres.
-3. *Predict commercial traction before launch* using only pre-release signals via temporal out-of-time benchmarking, achieving a *4.15x Lift* in hit discovery.
+*Click the image to open the interactive dashboard.*
 
 ---
 
-## 📊 Key Findings at a Glance
+## 📌 Summary
 
-* **Extreme Winner-Take-Most Dynamic:** Review engagement displays a **Gini coefficient of 0.967**. The top **1% of titles capture 74.9% of all platform reviews**, while the bottom 80% struggle for visibility.
-* **The Indie & Casual Saturation Trap:**
-  * **Indie:** 70.3% of catalog supply captures only 46.3% of market demand (**0.66x Demand/Supply ratio**).
-  * **Casual:** 43.1% of supply captures just 18.4% of demand (**0.43x Demand/Supply ratio**, with a 15.2% hit rate).
-* **High-Leverage Niches:** **MMO (5.79x)**, **Action (1.63x)**, and **RPG (1.48x)** show significant organic excess demand relative to listing volumes.
-* **The Multi-Platform Multiplier:** Supporting macOS or Linux alongside Windows raises the 100-review traction rate from 22.2% to 37.5%—an **Odds Ratio of 2.10** ($p < 10^{-300}$).
-* **Pre-Launch Predictive Power:** Using strictly launch-time attributes (localization depth, achievements, media count, cloud integration), **Histogram Gradient Boosting** achieved an **ROC-AUC of 0.832** and **PR-AUC of 0.563** (vs. a 15.4% random baseline), delivering **64.0% Precision at the Top 10% cutoff**.
+Steam lists **130,000+ titles**. Nearly **34% have zero reviews**, and over **81% never reach commercial traction** (defined here as 100 or more user reviews). Funding a game without evidence of demand is a high-risk bet.
+
+This project analyses a **414 MB dataset (130,100 listings)** to:
+
+1. **Measure platform inequality and consumer behaviour** with non-parametric statistics (Mann-Whitney U, Gini concentration, chi-square odds ratios).
+2. **Find genre demand/supply mismatches** across primary genres.
+3. **Predict traction from listing attributes** using a temporal out-of-time split. The best model (HistGradientBoosting) finds hits at **4.15x** the random rate in its top 10% of predictions.
 
 ---
 
-## 🛠 Data Architecture & Defensive Pipeline
+## 📊 Key Findings
+
+| Theme | Finding |
+|---|---|
+| **Winner-take-most** | Review engagement has a **Gini coefficient of 0.967**. The top **1% of titles capture 74.9% of all reviews**. |
+| **Indie saturation** | Indie is **70.3% of supply** but only **46.3% of demand** (**0.66x** demand/supply ratio). |
+| **Casual saturation** | Casual is **43.1% of supply** but **18.4% of demand** (**0.43x**, with a 15.2% hit rate). |
+| **High-leverage niches** | **MMO (5.79x)**, **Action (1.63x)** and **RPG (1.48x)** have excess demand relative to listing volume (small genres are noisier; see the Limitations section). |
+| **Multi-platform support** | Releasing on macOS or Linux as well as Windows raises the 100-review rate from **22.2% to 37.5%** (**odds ratio 2.10**, p < 0.001). |
+| **Predictive power** | Using listing attributes only, **HistGradientBoosting** reaches **ROC-AUC 0.832** and **PR-AUC 0.563** (baseline 0.154), with **64.0% precision in the top 10%**. |
+
+---
+
+## 🖥️ Interactive Dashboard
+
+Explore the results without installing anything: **[Launch the dashboard](https://ashutoshtembhekar.github.io/steam-market-intelligence/)**.
+
+<!-- TODO: add 3-4 bullets describing what the dashboard lets users do (filters, charts, genre explorer, etc.) and add a screenshot at docs/images/dashboard_preview.png -->
+
+---
+
+## 🛠 Data Pipeline
 
 ```mermaid
 flowchart TD
-    A["Raw Steam Catalog<br/>(434 MB CSV)"] --> B["Defensive Schema Repair<br/>(40-Column Realignment)"]
-    B --> C["Feature Engineering<br/>(Multi-Platform Flags, Pricing & Engagement Ratios)"]
-    
-    C --> D["Statistical Analysis<br/>• Gini Inequality (0.967)<br/>• Mann-Whitney U Testing<br/>• Opportunity Matrix"]
+    A["Raw Steam Catalog<br/>(130,100 listings)"] --> B["Defensive Schema Repair<br/>(40-column realignment)"]
+    B --> C["Feature Engineering<br/>(platform flags, pricing and engagement ratios)"]
+
+    C --> D["Statistical Analysis<br/>• Gini inequality (0.967)<br/>• Mann-Whitney U testing<br/>• Genre opportunity matrix"]
     C --> E["Temporal ML Split<br/>• Train: 2014–2020 (38,867)<br/>• Test: 2021–2022 (24,083)"]
-    
-    E --> F["Benchmark & Explainability<br/>• HistGradientBoosting (0.832 AUC)<br/>• Permutation Feature Importance"]
+
+    E --> F["Benchmark and Explainability<br/>• HistGradientBoosting (0.832 AUC)<br/>• Permutation importance"]
 
     classDef default fill:#1E293B,stroke:#38BDF8,stroke-width:1.5px,color:#F8FAFC;
     classDef highlight fill:#0F172A,stroke:#10B981,stroke-width:2px,color:#FFFFFF;
@@ -47,119 +67,162 @@ flowchart TD
     class D,E,F highlight;
 ```
 
----
+### Data quality fixes
 
-## 🧹 Data Quality & Structural Fixes
-
-* **CSV Schema Realignment:** Resolved an unindexed schema shift where an unquoted `DiscountDLC` count in raw rows caused field corruption past the `Price` column.
-* **Catalog Inactivity Screening:** Filtered non-commercial records, demos, and internal playtests (19.56% "0 - 0" estimated owners; 100% missing Movies media data).
-* **Mature Cohort Selection:** Evaluated on the 2014–2022 release window ($N = 62,950$) to guarantee fair post-launch review maturation without survival bias.
+- **CSV schema realignment:** an unquoted `DiscountDLC` count in some raw rows shifted fields past the `Price` column. The pipeline detects and realigns these rows.
+- **Inactive-record screening:** filtered non-commercial records, demos and internal playtests (19.56% had "0 - 0" estimated owners; the Movies media field was 100% missing).
+- **Mature cohort:** modelling uses 2014–2022 releases (N = 62,950) so that games have had time to collect reviews. This reduces, but does not eliminate, the bias from newer games having fewer reviews (see Limitations).
 
 ---
 
-## 📈 Exploratory & Statistical Rigor
+## 📈 Statistical Analysis
 
-### 1. Market Concentration (Lorenz Curve)
-Because review volume exhibits severe leptokurtosis ($\text{Skewness} = +175.21, \text{Kurtosis} = 44,177.10$), standard parametric statistics ($t$-tests, standard deviations) fail. We evaluated engagement using the **Lorenz Curve**:
+### 1. Market concentration (Lorenz curve)
 
-$$\text{Gini} = 1 - 2 \int_{0}^{1} L(p) \, dp = 0.967$$
+Review counts are extremely skewed (skewness = +175.21, kurtosis = 44,177.10), so means, standard deviations and t-tests are unreliable. Engagement inequality is measured with the Lorenz curve and Gini coefficient:
 
-![Lorenz Curve & Statistical EDA](steam_eda_dashboard.png)
+$$\text{Gini} = 1 - 2\int_{0}^{1} L(p)\,dp = 0.967$$
 
-### 2. Hypothesis Testing Results
-* **Paid vs. Free-to-Play Mechanics:**
-  * **Test:** Two-sided Mann-Whitney U test on review volumes.
-  * **Result:** $U = 1.34 \times 10^{-154}$, **Probability of Superiority = 0.421** for free games. Paid games maintain higher median sustained engagement than uncurated free titles.
-* **Platform Reach Impact:**
-  * **Contingency Analysis:** Multi-platform releases ($\ge 2$ OS) vs. Single-platform (Windows-only).
-  * **Odds Ratio:** **2.10** ($95\%\text{ CI}$, $\chi^2 = 8.20 \times 10^{-308}$).
+[![Lorenz curve and statistical EDA](steam_eda_dashboard.png)](steam_eda_dashboard.png)
+
+### 2. Hypothesis tests
+
+| Question | Test | Result |
+|---|---|---|
+| Do free-to-play games get more reviews than paid games? | Two-sided Mann-Whitney U on review counts | p = 1.34 × 10⁻¹⁵⁴. **Probability of superiority = 0.421**: a random free game has a 42.1% chance of out-reviewing a random paid game (ties count half). |
+| Does multi-platform release improve traction? | Chi-square test, 2+ operating systems vs Windows-only | **Odds ratio = 2.10**, p < 0.001. |
+
+<!-- TODO: add the 95% confidence interval for the odds ratio (Woolf method from the 2x2 table counts) -->
+
+With N in the tens of thousands almost any difference is "significant", so read the **effect sizes** (probability of superiority, odds ratio), not the p-values.
 
 ---
 
-## 🤖 Predictive Machine Learning Benchmark
+## 🤖 Predictive Benchmark
 
-### Problem Framing
-Predict whether a proposed game listing will achieve **Commercial Traction ($\ge 100$ total reviews)** using **strictly pre-launch attributes** available prior to Day 1.
+**Question:** can we predict whether a listing reaches **commercial traction (100 or more total reviews)** from listing attributes such as localization depth, achievements, media count and cloud support?
 
-### Temporal Holdout Design
-To avoid temporal data leakage:
-* **Training Set:** Releases from **2014 to 2020** ($N = 38,867$, Hit Rate = 32.4%)
-* **Testing Set:** Releases from **2021 to 2022** ($N = 24,083$, Hit Rate = 15.4%)
+### Temporal holdout (no random shuffling)
 
-### Model Comparison
+| Split | Releases | N | Hit rate |
+|---|---|---:|---:|
+| Train | 2014–2020 | 38,867 | 32.4% |
+| Test | 2021–2022 | 24,083 | 15.4% |
 
-| Model | ROC-AUC | PR-AUC (Baseline: 0.154) | Precision @ Top 10% | Lift @ Top 10% |
-| :--- | :---: | :---: | :---: | :---: |
-| **Logistic Regression (L2)** | 0.780 | 0.397 | 49.7% | 3.22x |
+### Model comparison (test set)
+
+| Model | ROC-AUC | PR-AUC (baseline 0.154) | Precision @ top 10% | Lift @ top 10% |
+|---|---:|---:|---:|---:|
+| Logistic Regression (L2) | 0.780 | 0.397 | 49.7% | 3.22x |
 | **HistGradientBoosting** | **0.832** | **0.563** | **64.0%** | **4.15x** |
 
-![Model Benchmark Curves](steam_model_benchmark.png)
+[![ROC, precision-recall and permutation-importance charts](steam_model_benchmark.png)](steam_model_benchmark.png)
 
-### Feature Importance Drivers (Permutation Importance on Test Set)
-1. **`n_languages` (+0.0830 ± 0.0028):** The primary determinant. Multi-language localization expands total addressable market (TAM) across Asian and European storefronts.
-2. **`n_achievements` (+0.0284 ± 0.0020):** Strong proxy for completionist gameplay loops and progression design.
-3. **`has_steam_cloud` (+0.0230 ± 0.0003):** Direct marker of production budget, quality assurance, and Steam Deck verification readiness.
-4. **`desc_len` (+0.0134 ± 0.0006):** Store page copy investment and narrative presentation depth.
-5. **`n_screenshots` (+0.0123 ± 0.0008):** Visual richness on the store front driving wishlist conversions.
+### Top predictors (permutation importance on the test set)
 
----
+| Rank | Feature | Importance | Possible interpretation |
+|---:|---|---:|---|
+| 1 | `n_languages` | +0.0830 ± 0.0028 | Wider language coverage means a larger addressable market |
+| 2 | `n_achievements` | +0.0284 ± 0.0020 | Progression and completion loops |
+| 3 | `has_steam_cloud` | +0.0230 ± 0.0003 | Possible marker of production polish |
+| 4 | `desc_len` | +0.0134 ± 0.0006 | Store-page effort |
+| 5 | `n_screenshots` | +0.0123 ± 0.0008 | Store-page richness |
 
-## 💡 Strategic Takeaways for Game Studios & Publishers
-
-1. **Avoid the Uncurated Casual/Indie Trap:** Building a 2D casual platformer or puzzle game places you in direct competition with 70% of the catalog for less than 19% of platform review demand. Focus capital on higher-demand genres (Action, RPG, Simulation).
-2. **Prioritize Localization Over Marketing Spend:** Translating store pages and text into 5+ core languages (Simplified Chinese, Japanese, German, Russian, Spanish) yields higher traction lift than increasing asset screenshot counts.
-3. **Mandate Platform Features Early:** Integrating Steam Cloud, achievements, and Linux/Proton compatibility early costs minimal developer hours relative to the 2.10x odds multiplier it provides.
+*Interpretations are hypotheses. Importance shows what the model uses, not what causes success.*
 
 ---
 
-## 🗂 Repository Structure & Reproducibility
+## 💡 What the Data Suggests
 
-| File | Type | Description |
-| :--- | :--- | :--- |
-| `steam_eda.py` | Python Script | Data auditing, 40-col schema repair, non-parametric tests, and Lorenz curve generation |
-| `steam_ml_benchmark.py` | Python Script | Feature engineering, temporal split, and HistGradientBoosting ROC/PR pipeline |
-| `steam_eda_dashboard.png` | Asset | Exploratory data analysis, Lorenz curve, and genre opportunity matrix |
-| `steam_model_benchmark.png` | Asset | Evaluation visualizations (ROC-AUC, Precision-Recall, Permutation Importance) |
-| `README.md` | Documentation | Executive case study, economic takeaways, and reproducibility specifications |
+These are patterns worth testing, not proven causes.
+
+1. **Genre crowding matters.** Casual titles are 43.1% of supply but 18.4% of demand, and indie titles are 70.3% of supply but 46.3% of demand. Action and RPG show relatively more demand per listing.
+2. **Localization is the strongest predictor.** `n_languages` has the largest importance in the model, ahead of achievements and store-page assets.
+3. **Platform and feature completeness go with higher traction.** Multi-platform games have 2.10x the odds of reaching 100 reviews, and Steam Cloud and achievements rank among the top features.
+
+---
+
+## ⚠️ Limitations & How to Read These Results
+
+- **Reviews are a proxy for sales.** The 100-review threshold is a convention; results should be checked at other thresholds (e.g. 50 and 500).
+- **Features come from a dataset snapshot, not from launch day.** Languages, achievements and screenshots can be added after a game succeeds, so "pre-launch" accuracy may be optimistic, especially for `n_languages`.
+- **Newer games have had less time to collect reviews.** The test hit rate (15.4%) is half the training rate (32.4%), which reflects both censoring and market change.
+- **Prediction is not causation.** Importance scores and odds ratios do not show that changing a feature would change outcomes.
+- **Small genres are noisy.** Ratios such as MMO 5.79x rest on few listings; check supply counts before acting on them.
+- **Large N inflates significance.** Focus on effect sizes.
+
+---
+
+## 🗂 Repository Structure
+
+```mermaid
+flowchart TD
+    A["steam-market-intelligence/"]
+
+    A --> B[".github/workflows/"]
+    B --> B1["ci.yml"]
+
+    A --> C["docs/"]
+    C --> C1["Interactive HTML dashboard"]
+
+    A --> D["tests/"]
+
+    A --> E["steam_eda.py"]
+    A --> F["steam_ml_benchmark.py"]
+    A --> G["steam_eda_dashboard.png"]
+    A --> H["steam_model_benchmark.png"]
+
+    A --> I["Dockerfile"]
+    A --> J["docker-compose.yml"]
+    A --> K["requirements.txt"]
+    A --> L[".gitignore"]
+    A --> M["README.md"]
+```
+
+| File | Description |
+|---|---|
+| `steam_eda.py` | Data audit, 40-column schema repair, non-parametric tests and Lorenz curve |
+| `steam_ml_benchmark.py` | Feature engineering, temporal split and Logistic Regression / HistGradientBoosting benchmark |
+| `steam_eda_dashboard.png` | EDA figure: Lorenz curve and genre opportunity matrix |
+| `steam_model_benchmark.png` | ROC, precision-recall and permutation-importance charts |
+| `docs/` | Interactive HTML dashboard (served with GitHub Pages) |
+| `tests/` | Automated tests, run by GitHub Actions |
 
 ---
 
 ## ⚡ Quickstart
 
-### 1. Clone repository
-```powershell
-git clone [https://github.com/AshutoshTembhekar/steam-market-intelligence.git](https://github.com/AshutoshTembhekar/steam-market-intelligence.git)
+**1. Clone and install**
+
+```bash
+git clone https://github.com/AshutoshTembhekar/steam-market-intelligence.git
 cd steam-market-intelligence
+pip install -r requirements.txt
 ```
 
-### 2. Install dependencies
-```powershell
-pip install pandas numpy scipy matplotlib seaborn scikit-learn
+**2. Get the data.** See [Dataset & Licence](#-dataset--licence) for the source and where to place the file.
+
+**3. Run the analysis**
+
+```bash
+python steam_eda.py            # EDA, schema repair, statistical tests, Lorenz curve
+python steam_ml_benchmark.py   # temporal split, model benchmark, permutation importance
 ```
 
-### 3. Run exploratory data analysis & statistical tests
-```powershell
-python steam_eda.py
-```
-
-### 4. Run machine learning benchmark
-```powershell
-python steam_ml_benchmark.py
-```
+<!-- TODO: add the Docker run command from your Dockerfile / docker-compose.yml (e.g. `docker compose up --build`) and the test command (e.g. `python -m pytest -v`), after confirming they work from a clean clone -->
 
 ---
 
-## 📦 Dependencies
+## 📦 Dataset & Licence
 
-* `python >= 3.10`
-* `pandas`, `numpy`, `scipy`
-* `scikit-learn`
-* `matplotlib`, `seaborn`
+The raw catalog (about 414 MB, 130,100 listings) is not stored in this repository.
+
+<!-- TODO: add the dataset source link (e.g. the Kaggle URL), its licence, the expected filename and the folder to place it in -->
 
 ---
 
 ## 👤 Author
 
-**Ashutosh Dhananjay Tembhekar**  
-*Data Analytics Specialist*  
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=flat&logo=github)](https://github.com/AshutoshTembhekar)
+**Ashutosh Tembhekar**, Data Analytics Specialist
+
+[GitHub](https://github.com/AshutoshTembhekar) | [LinkedIn](https://www.linkedin.com/in/ashutoshtembhekar/)
