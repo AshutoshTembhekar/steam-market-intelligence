@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Steam Market Intelligence | Executive Dashboard</title>
+  <link rel="icon" type="image/png" href="steam_logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script>
@@ -28,8 +29,9 @@
   <header class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-steamCard sticky top-0 z-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
-          <span>🎮</span> Steam Market Intelligence
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-3">
+          <img src="steam_logo.png" alt="Steam Logo" class="h-9 w-auto dark:invert" />
+          <span>Steam Market Intelligence</span>
         </h1>
         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           Commercial Traction (&ge;100 Reviews), Engagement Skew &amp; Temporal ML Benchmark
@@ -147,7 +149,6 @@
   </main>
 
   <script>
-    // Summary metrics (update these values if you re-export fresh numbers from steam_eda.py / steam_ml_benchmark.py)
     const COHORT_DATA = [
       { year: 2014, split: 'train', titles: 1620, traction: 34.2, gini: 0.91 },
       { year: 2015, split: 'train', titles: 2580, traction: 29.8, gini: 0.92 },
@@ -207,7 +208,6 @@
         ? PRICE_DATA
         : PRICE_DATA.filter(d => d.tier === priceSel);
 
-      // Compute KPIs
       const cohortTotal = filteredCohorts.reduce((s, d) => s + d.titles, 0);
       const priceRatio = priceSel === 'all'
         ? 1
@@ -225,10 +225,8 @@
       document.getElementById('kpiTraction').textContent = `${avgTraction.toFixed(1)}%`;
       document.getElementById('kpiGini').textContent = avgGini.toFixed(2);
 
-      // Destroy old charts
       Object.values(charts).forEach(c => c.destroy());
 
-      // 1. Cohort Volume & Traction Chart
       charts.cohort = new Chart(document.getElementById('cohortChart'), {
         type: 'bar',
         data: {
@@ -264,7 +262,6 @@
         }
       });
 
-      // 2. Price Tier Traction Chart
       charts.price = new Chart(document.getElementById('priceChart'), {
         type: 'bar',
         data: {
@@ -287,7 +284,6 @@
         }
       });
 
-      // 3. Genre Share vs Traction Chart
       charts.genre = new Chart(document.getElementById('genreChart'), {
         type: 'bar',
         data: {
@@ -308,7 +304,6 @@
         }
       });
 
-      // 4. ML Benchmark Chart
       charts.ml = new Chart(document.getElementById('mlChart'), {
         type: 'bar',
         data: {
@@ -330,7 +325,6 @@
       });
     }
 
-    // Event Listeners
     document.getElementById('cohortFilter').addEventListener('change', renderDashboard);
     document.getElementById('priceFilter').addEventListener('change', renderDashboard);
     document.getElementById('resetBtn').addEventListener('click', () => {
