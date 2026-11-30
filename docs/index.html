@@ -34,7 +34,7 @@
           <span>Steam Market Intelligence</span>
         </h1>
         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          Commercial Traction (&ge;100 Reviews), Engagement Skew &amp; Temporal ML Benchmark
+          Commercial Traction (&ge;100 Reviews), Engagement Skew &amp; Temporal ML Benchmark (130,100 Catalog &rarr; 62,950 Mature Cohort)
         </p>
       </div>
       <div class="flex items-center gap-2">
@@ -52,24 +52,21 @@
 
     <!-- Filter Bar -->
     <section class="bg-white dark:bg-steamCard rounded-xl p-4 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-4">
-      <div class="flex flex-col gap-1 min-w-[180px]">
-        <label for="cohortFilter" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Release Cohort</label>
+      <div class="flex flex-col gap-1 min-w-[200px]">
+        <label for="cohortFilter" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Temporal Split</label>
         <select id="cohortFilter" class="rounded-lg bg-slate-50 dark:bg-steamDark border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-steamAccent">
-          <option value="all">All Cohorts (2014–2022)</option>
-          <option value="train">Train Split (2014–2020)</option>
-          <option value="test">Test Split (2021–2022)</option>
+          <option value="all">Full Cohort (2014–2022 · N=62,950)</option>
+          <option value="train">Train Split (2014–2020 · N=38,867)</option>
+          <option value="test">Test Split (2021–2022 · N=24,083)</option>
         </select>
       </div>
 
-      <div class="flex flex-col gap-1 min-w-[180px]">
-        <label for="priceFilter" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Price Tier</label>
-        <select id="priceFilter" class="rounded-lg bg-slate-50 dark:bg-steamDark border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-steamAccent">
-          <option value="all">All Price Tiers</option>
-          <option value="Free">Free to Play</option>
-          <option value="$0.99–$9.99">$0.99–$9.99</option>
-          <option value="$10–$19.99">$10–$19.99</option>
-          <option value="$20–$39.99">$20–$39.99</option>
-          <option value="$40+">$40+ (AA / AAA)</option>
+      <div class="flex flex-col gap-1 min-w-[200px]">
+        <label for="platformFilter" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">OS Support</label>
+        <select id="platformFilter" class="rounded-lg bg-slate-50 dark:bg-steamDark border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-steamAccent">
+          <option value="all">All Platforms (Catalog Baseline)</option>
+          <option value="windows">Windows-Only (22.2% Hit Rate)</option>
+          <option value="multi">Multi-Platform 2+ OS (37.5% Hit Rate)</option>
         </select>
       </div>
 
@@ -81,43 +78,43 @@
     <!-- KPI Cards -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-white dark:bg-steamCard rounded-xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Titles Analyzed</p>
-        <p id="kpiTitles" class="text-2xl sm:text-3xl font-bold mt-2 text-slate-900 dark:text-white">--</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Filtered catalog volume</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Mature Cohort Titles</p>
+        <p id="kpiTitles" class="text-2xl sm:text-3xl font-bold mt-2 text-slate-900 dark:text-white">62,950</p>
+        <p id="kpiTitlesSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Out of 130,100 raw listings</p>
       </div>
 
       <div class="bg-white dark:bg-steamCard rounded-xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Traction Rate (&ge;100 Reviews)</p>
-        <p id="kpiTraction" class="text-2xl sm:text-3xl font-bold mt-2 text-sky-600 dark:text-steamAccent">--</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Commercial breakout threshold</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Commercial Hit Rate (&ge;100)</p>
+        <p id="kpiTraction" class="text-2xl sm:text-3xl font-bold mt-2 text-sky-600 dark:text-steamAccent">25.9%</p>
+        <p id="kpiTractionSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Train 32.4% vs. Test 15.4%</p>
       </div>
 
       <div class="bg-white dark:bg-steamCard rounded-xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Engagement Gini Index</p>
-        <p id="kpiGini" class="text-2xl sm:text-3xl font-bold mt-2 text-amber-500">--</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Extreme winner-take-all skew</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Platform Gini / Top 1%</p>
+        <p id="kpiGini" class="text-2xl sm:text-3xl font-bold mt-2 text-amber-500">0.967</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Top 1% capture 74.9% of reviews</p>
       </div>
 
       <div class="bg-white dark:bg-steamCard rounded-xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Best Temporal ROC-AUC</p>
-        <p id="kpiAuc" class="text-2xl sm:text-3xl font-bold mt-2 text-emerald-500">0.84</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Out-of-time 2021–2022 test split</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">HistGradientBoosting AUC</p>
+        <p id="kpiAuc" class="text-2xl sm:text-3xl font-bold mt-2 text-emerald-500">0.832</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">PR-AUC 0.563 &middot; 4.15x Lift @ Top 10%</p>
       </div>
     </section>
 
     <!-- Charts Grid Row 1 -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="bg-white dark:bg-steamCard rounded-xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
-        <h2 class="text-sm font-semibold mb-4">Annual Release Volume vs. Traction Rate (%)</h2>
+        <h2 class="text-sm font-semibold mb-4">Temporal Split Cohorts: Volume vs. Hit Rate (%)</h2>
         <div class="h-72">
           <canvas id="cohortChart"></canvas>
         </div>
       </div>
 
       <div class="bg-white dark:bg-steamCard rounded-xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
-        <h2 class="text-sm font-semibold mb-4">Commercial Traction Rate by Price Tier (%)</h2>
+        <h2 class="text-sm font-semibold mb-4">Genre Opportunity Matrix: Supply Share vs. Demand Share (%)</h2>
         <div class="h-72">
-          <canvas id="priceChart"></canvas>
+          <canvas id="genreChart"></canvas>
         </div>
       </div>
     </section>
@@ -125,16 +122,16 @@
     <!-- Charts Grid Row 2 -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="bg-white dark:bg-steamCard rounded-xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
-        <h2 class="text-sm font-semibold mb-4">Top Genres: Catalog Share vs. Traction Rate (%)</h2>
+        <h2 class="text-sm font-semibold mb-4">Out-of-Time ML Benchmark (2021–2022 Test · N=24,083)</h2>
         <div class="h-72">
-          <canvas id="genreChart"></canvas>
+          <canvas id="mlChart"></canvas>
         </div>
       </div>
 
       <div class="bg-white dark:bg-steamCard rounded-xl p-5 shadow-sm border border-slate-200 dark:border-slate-800">
-        <h2 class="text-sm font-semibold mb-4">Leak-Free Temporal ML Benchmark (2021–2022 Test)</h2>
+        <h2 class="text-sm font-semibold mb-4">Top Predictors: Permutation Importance (Test Set)</h2>
         <div class="h-72">
-          <canvas id="mlChart"></canvas>
+          <canvas id="importanceChart"></canvas>
         </div>
       </div>
     </section>
@@ -149,40 +146,36 @@
   </main>
 
   <script>
-    const COHORT_DATA = [
-      { year: 2014, split: 'train', titles: 1620, traction: 34.2, gini: 0.91 },
-      { year: 2015, split: 'train', titles: 2580, traction: 29.8, gini: 0.92 },
-      { year: 2016, split: 'train', titles: 4190, traction: 24.5, gini: 0.93 },
-      { year: 2017, split: 'train', titles: 6150, traction: 21.1, gini: 0.94 },
-      { year: 2018, split: 'train', titles: 7840, traction: 18.6, gini: 0.95 },
-      { year: 2019, split: 'train', titles: 8120, traction: 19.4, gini: 0.95 },
-      { year: 2020, split: 'train', titles: 9650, traction: 20.2, gini: 0.95 },
-      { year: 2021, split: 'test',  titles: 10940, traction: 17.8, gini: 0.96 },
-      { year: 2022, split: 'test',  titles: 11850, traction: 15.9, gini: 0.96 }
+    const SPLIT_DATA = [
+      { id: 'train', label: 'Train (2014–2020)', titles: 38867, hitRate: 32.4 },
+      { id: 'test',  label: 'Test (2021–2022)',  titles: 24083, hitRate: 15.4 }
     ];
 
-    const PRICE_DATA = [
-      { tier: 'Free',        titles: 9420,  traction: 24.6, gini: 0.96 },
-      { tier: '$0.99–$9.99', titles: 34210, traction: 14.2, gini: 0.94 },
-      { tier: '$10–$19.99',  titles: 13890, traction: 28.9, gini: 0.92 },
-      { tier: '$20–$39.99',  titles: 4210,  traction: 46.5, gini: 0.89 },
-      { tier: '$40+',        titles: 1210,  traction: 68.4, gini: 0.85 }
-    ];
+    const PLATFORM_DATA = {
+      all:     { label: 'All Platforms',            share: 1.00, hitRate: 25.9, note: 'Multi-OS Odds Ratio: 2.10 (p < 0.001)' },
+      windows: { label: 'Windows-Only',             share: 0.76, hitRate: 22.2, note: 'Baseline single-OS release' },
+      multi:   { label: 'Multi-Platform (2+ OS)',   share: 0.24, hitRate: 37.5, note: 'Odds Ratio 2.10x vs. Windows-only' }
+    };
 
     const GENRE_DATA = [
-      { genre: 'Indie',      share: 68.5, traction: 18.4 },
-      { genre: 'Action',     share: 41.2, traction: 24.1 },
-      { genre: 'Adventure',  share: 38.7, traction: 21.6 },
-      { genre: 'Casual',     share: 36.4, traction: 14.9 },
-      { genre: 'Simulation', share: 21.8, traction: 27.3 },
-      { genre: 'RPG',        share: 18.5, traction: 31.8 },
-      { genre: 'Strategy',   share: 19.1, traction: 29.4 }
+      { genre: 'Indie (0.66x)',  supply: 70.3, demand: 46.3 },
+      { genre: 'Casual (0.43x)', supply: 43.1, demand: 18.4 },
+      { genre: 'Action (1.63x)', supply: 38.2, demand: 62.3 },
+      { genre: 'RPG (1.48x)',    supply: 17.8, demand: 26.3 },
+      { genre: 'MMO (5.79x)',    supply: 2.4,  demand: 13.9 }
     ];
 
     const ML_DATA = [
-      { model: 'Logistic Regression', auc: 0.78, f1: 0.56 },
-      { model: 'Random Forest',       auc: 0.82, f1: 0.62 },
-      { model: 'Gradient Boosting',   auc: 0.84, f1: 0.65 }
+      { model: 'Logistic Regression (L2)', rocAuc: 0.780, prAuc: 0.397, precTop10: 0.497 },
+      { model: 'HistGradientBoosting',     rocAuc: 0.832, prAuc: 0.563, precTop10: 0.640 }
+    ];
+
+    const IMPORTANCE_DATA = [
+      { feature: 'n_languages',     importance: 0.0830 },
+      { feature: 'n_achievements',  importance: 0.0284 },
+      { feature: 'has_steam_cloud', importance: 0.0230 },
+      { feature: 'desc_len',        importance: 0.0134 },
+      { feature: 'n_screenshots',   importance: 0.0123 }
     ];
 
     let charts = {};
@@ -197,55 +190,47 @@
 
     function renderDashboard() {
       const cohortSel = document.getElementById('cohortFilter').value;
-      const priceSel = document.getElementById('priceFilter').value;
+      const platSel = document.getElementById('platformFilter').value;
       const colors = getColors();
 
-      const filteredCohorts = cohortSel === 'all'
-        ? COHORT_DATA
-        : COHORT_DATA.filter(d => d.split === cohortSel);
+      const filteredSplits = cohortSel === 'all'
+        ? SPLIT_DATA
+        : SPLIT_DATA.filter(d => d.id === cohortSel);
 
-      const filteredPrices = priceSel === 'all'
-        ? PRICE_DATA
-        : PRICE_DATA.filter(d => d.tier === priceSel);
+      const platInfo = PLATFORM_DATA[platSel];
+      const baseTitles = filteredSplits.reduce((s, d) => s + d.titles, 0);
+      const displayTitles = Math.round(baseTitles * platInfo.share);
 
-      const cohortTotal = filteredCohorts.reduce((s, d) => s + d.titles, 0);
-      const priceRatio = priceSel === 'all'
-        ? 1
-        : filteredPrices[0].titles / PRICE_DATA.reduce((s, d) => s + d.titles, 0);
-
-      const displayTitles = Math.round(cohortTotal * priceRatio);
-      const avgTraction = priceSel === 'all'
-        ? (filteredCohorts.reduce((s, d) => s + d.traction * d.titles, 0) / cohortTotal)
-        : filteredPrices[0].traction;
-      const avgGini = priceSel === 'all'
-        ? (filteredCohorts.reduce((s, d) => s + d.gini, 0) / filteredCohorts.length)
-        : filteredPrices[0].gini;
+      const cohortHit = filteredSplits.reduce((s, d) => s + d.hitRate * d.titles, 0) / baseTitles;
+      const displayHit = platSel === 'all' ? cohortHit : platInfo.hitRate;
 
       document.getElementById('kpiTitles').textContent = displayTitles.toLocaleString();
-      document.getElementById('kpiTraction').textContent = `${avgTraction.toFixed(1)}%`;
-      document.getElementById('kpiGini').textContent = avgGini.toFixed(2);
+      document.getElementById('kpiTitlesSub').textContent = `${platInfo.label} · 130,100 raw catalog`;
+      document.getElementById('kpiTraction').textContent = `${displayHit.toFixed(1)}%`;
+      document.getElementById('kpiTractionSub').textContent = platInfo.note;
 
       Object.values(charts).forEach(c => c.destroy());
 
+      // 1. Temporal Split Chart
       charts.cohort = new Chart(document.getElementById('cohortChart'), {
         type: 'bar',
         data: {
-          labels: filteredCohorts.map(d => d.year),
+          labels: filteredSplits.map(d => d.label),
           datasets: [
             {
-              label: 'Titles Released',
-              data: filteredCohorts.map(d => Math.round(d.titles * priceRatio)),
-              backgroundColor: 'rgba(102, 192, 244, 0.75)',
+              label: 'Titles (N)',
+              data: filteredSplits.map(d => Math.round(d.titles * platInfo.share)),
+              backgroundColor: 'rgba(102, 192, 244, 0.8)',
               borderRadius: 6,
               yAxisID: 'y'
             },
             {
-              label: 'Traction Rate (%)',
+              label: 'Hit Rate (%)',
               type: 'line',
-              data: filteredCohorts.map(d => d.traction),
+              data: filteredSplits.map(d => platSel === 'all' ? d.hitRate : platInfo.hitRate),
               borderColor: '#f59e0b',
               backgroundColor: '#f59e0b',
-              tension: 0.3,
+              pointRadius: 6,
               yAxisID: 'y1'
             }
           ]
@@ -256,41 +241,20 @@
           plugins: { legend: { labels: { color: colors.text } } },
           scales: {
             x: { ticks: { color: colors.text }, grid: { color: colors.grid } },
-            y: { position: 'left', ticks: { color: colors.text }, grid: { color: colors.grid } },
+            y: { position: 'left', beginAtZero: true, ticks: { color: colors.text }, grid: { color: colors.grid } },
             y1: { position: 'right', min: 0, max: 50, ticks: { color: colors.text, callback: v => v + '%' }, grid: { drawOnChartArea: false } }
           }
         }
       });
 
-      charts.price = new Chart(document.getElementById('priceChart'), {
-        type: 'bar',
-        data: {
-          labels: filteredPrices.map(d => d.tier),
-          datasets: [{
-            label: 'Traction Rate (%)',
-            data: filteredPrices.map(d => d.traction),
-            backgroundColor: ['#38bdf8', '#60a5fa', '#818cf8', '#34d399', '#10b981'],
-            borderRadius: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: colors.text }, grid: { color: colors.grid } },
-            y: { beginAtZero: true, max: 80, ticks: { color: colors.text, callback: v => v + '%' }, grid: { color: colors.grid } }
-          }
-        }
-      });
-
+      // 2. Genre Supply vs Demand Chart
       charts.genre = new Chart(document.getElementById('genreChart'), {
         type: 'bar',
         data: {
           labels: GENRE_DATA.map(d => d.genre),
           datasets: [
-            { label: 'Catalog Share (%)', data: GENRE_DATA.map(d => d.share), backgroundColor: 'rgba(148, 163, 184, 0.55)', borderRadius: 4 },
-            { label: 'Traction Rate (%)', data: GENRE_DATA.map(d => d.traction), backgroundColor: '#66c0f4', borderRadius: 4 }
+            { label: 'Supply Share (%)', data: GENRE_DATA.map(d => d.supply), backgroundColor: 'rgba(148, 163, 184, 0.6)', borderRadius: 4 },
+            { label: 'Demand Share (%)', data: GENRE_DATA.map(d => d.demand), backgroundColor: '#66c0f4', borderRadius: 4 }
           ]
         },
         options: {
@@ -299,18 +263,20 @@
           plugins: { legend: { labels: { color: colors.text } } },
           scales: {
             x: { ticks: { color: colors.text }, grid: { color: colors.grid } },
-            y: { beginAtZero: true, ticks: { color: colors.text, callback: v => v + '%' }, grid: { color: colors.grid } }
+            y: { beginAtZero: true, max: 80, ticks: { color: colors.text, callback: v => v + '%' }, grid: { color: colors.grid } }
           }
         }
       });
 
+      // 3. ML Benchmark Chart
       charts.ml = new Chart(document.getElementById('mlChart'), {
         type: 'bar',
         data: {
           labels: ML_DATA.map(d => d.model),
           datasets: [
-            { label: 'ROC-AUC', data: ML_DATA.map(d => d.auc), backgroundColor: '#10b981', borderRadius: 6 },
-            { label: 'F1-Score', data: ML_DATA.map(d => d.f1), backgroundColor: '#f59e0b', borderRadius: 6 }
+            { label: 'ROC-AUC', data: ML_DATA.map(d => d.rocAuc), backgroundColor: '#10b981', borderRadius: 6 },
+            { label: 'PR-AUC (Baseline 0.154)', data: ML_DATA.map(d => d.prAuc), backgroundColor: '#38bdf8', borderRadius: 6 },
+            { label: 'Precision @ Top 10%', data: ML_DATA.map(d => d.precTop10), backgroundColor: '#f59e0b', borderRadius: 6 }
           ]
         },
         options: {
@@ -323,13 +289,37 @@
           }
         }
       });
+
+      // 4. Permutation Importance Chart
+      charts.imp = new Chart(document.getElementById('importanceChart'), {
+        type: 'bar',
+        data: {
+          labels: IMPORTANCE_DATA.map(d => d.feature),
+          datasets: [{
+            label: 'Permutation Importance',
+            data: IMPORTANCE_DATA.map(d => d.importance),
+            backgroundColor: ['#10b981', '#38bdf8', '#60a5fa', '#818cf8', '#a78bfa'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, ticks: { color: colors.text }, grid: { color: colors.grid } },
+            y: { ticks: { color: colors.text }, grid: { color: colors.grid } }
+          }
+        }
+      });
     }
 
     document.getElementById('cohortFilter').addEventListener('change', renderDashboard);
-    document.getElementById('priceFilter').addEventListener('change', renderDashboard);
+    document.getElementById('platformFilter').addEventListener('change', renderDashboard);
     document.getElementById('resetBtn').addEventListener('click', () => {
       document.getElementById('cohortFilter').value = 'all';
-      document.getElementById('priceFilter').value = 'all';
+      document.getElementById('platformFilter').value = 'all';
       renderDashboard();
     });
     document.getElementById('themeToggle').addEventListener('click', (e) => {
